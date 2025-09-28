@@ -52,7 +52,7 @@ Both perform well, but GPT-4.1-nano provides slightly better labels for the sect
 ```bash
 conda create -n FastChart python=3.10.18
 conda activate FastChart
-pip install mermaid-cli gradio langchain-openai python-dotenv langchain-core langgraph
+pip install mermaid-cli gradio langchain-openai python-dotenv langchain-core langgraph fastapi uvicorn
 ```
 ### Running models from OpenAI and tracing with LangSmith (optional)
 You can also optionally use OpenAI API models (the non-thinking versions). If you want to work on optimising performance, we've got LangSmith in here for tracing as well.
@@ -69,10 +69,36 @@ LANGCHAIN_TRACING_V2=true
 LANGCHAIN_ENDPOINT=https://api.smith.langchain.com
 ```
 
-### To run this app
+### To run the Gradio UI
 
 ```bash
 python run_fastchart.py
 ```
-The application will launch at `http://127.0.0.1:7861` 
+The application will launch at `http://127.0.0.1:7861`
+
+### To run the FastAPI server
+
+```bash
+uvicorn api_server:app --host 0.0.0.0 --port 8001
+```
+The API will be available at `http://localhost:8001`
+
+#### API Usage
+
+**Generate Mermaid syntax:**
+```bash
+curl -X POST "http://localhost:8001/generate-mermaid" \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Check the weather. If sunny, go outside. Otherwise stay inside.", "model": "qwen/qwen3-4b-2507"}'
+```
+
+**List available models:**
+```bash
+curl "http://localhost:8001/models"
+```
+
+**Health check:**
+```bash
+curl "http://localhost:8001/health"
+```
 

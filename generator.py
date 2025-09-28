@@ -157,4 +157,24 @@ def generate_mermaid_chart(user_input, model_name, enable_thinking):
         return {"message": error_message, "mermaid_code": "", "image_path": ""}
 
 
+def generate_mermaid_api(user_input, model_name):
+    """Generate mermaid chart for API. Returns dict with mermaid_code, success, and message."""
+    # Reuse existing generation logic but without file saving
+    result = generate_mermaid_chart(user_input, model_name, enable_thinking=False)
+
+    # Transform the result for API format
+    if result['mermaid_code']:
+        return {
+            "mermaid_code": result['mermaid_code'],
+            "success": True,
+            "message": "Successfully generated Mermaid syntax"
+        }
+    else:
+        return {
+            "mermaid_code": "",
+            "success": False,
+            "message": "Failed to generate valid Mermaid syntax"
+        }
+
+
 
